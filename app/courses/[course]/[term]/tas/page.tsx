@@ -57,9 +57,9 @@ export default function TAsPage({
                         {[[ "office", "grading" ].map(type => (
                             <div key={type} className="flex-3">
                                 <h5 className="mb-1 md:pl-1 font-medium capitalize text-gray-700">{type} hours</h5>
-                                <div className="flex flex-wrap gap-2">
+                                <div className="grid grid-cols-1 xl:grid-cols-2 gap-2">
                                     {person.hours.filter(hours => hours.type === type).map(hours => (
-                                        <div key={hours.id} className="grow shrink">
+                                        <div key={hours.id}>
                                             <EventCard small {...hours} />
                                         </div>
                                     ))}
