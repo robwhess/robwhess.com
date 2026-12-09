@@ -19,9 +19,10 @@ export default function TopicsPage({
     const { data, isLoading, error } = useQuery(
         supabase
             .from("topic")
-            .select("*")
+            .select("*,section(type)")
             .eq("course_term_id", courseTermId)
-            .is("section", null)
+            .not("section", "is", null)
+            .eq("section.type", "lecture")
             .order("weeks", { ascending: true })
     )
 
