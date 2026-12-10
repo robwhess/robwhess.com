@@ -4,7 +4,7 @@ SET session_replication_role = replica;
 -- PostgreSQL database dump
 --
 
--- \restrict M9FRPA6VkWSUYZTMHhoy6njB327pKeXmzTFgbBY5b5Rhwy1oe5bG1v88d0CWouL
+-- \restrict WBeF1l6wufn77IcSpcNmUsQN4xmla7Tar9WiGbx7CItsnT5GBQqmfOmcsrUTimR
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
@@ -53,8 +53,8 @@ INSERT INTO "public"."person" ("id", "created_at", "name", "email") VALUES
 
 INSERT INTO "public"."course_term" ("id", "created_at", "course_id", "year", "term", "instructor_id", "links", "syllabus", "textbooks") VALUES
 	('cs362-sp26', '2026-07-01 02:49:33.625699+00', 'cs362', 2026, 'spring', 1, '{"{\"url\": \"https://outlook.office.com/book/CS362@OregonStateUniversity.onmicrosoft.com/?ismsaljsauthenabled\", \"title\": \"CS 362 grading demo appointments\", \"description\": \"Use this page to sign up for grading demos for all assignments.\"}","{\"url\": \"https://canvas.oregonstate.edu/courses/2039368\", \"title\": \"CS 362 on Canvas\"}","{\"url\": \"https://oregonstate.zoom.us/j/99350551124?pwd=dHqez0vKdPnABmJ7aMl4dNawhgtf7f.1\", \"title\": \"CS 362 on Zoom\", \"description\": \"All in-person lectures will be broadcast in this Zoom meeting.\"}","{\"url\": \"https://edstem.org/us/courses/96641\", \"title\": \"CS 362 on Ed\", \"description\": \"We will use Ed for course Q & A – you should be automatically enrolled if you''re enrolled for this course.\"}","{\"url\": \"https://github.com/osu-cs362-sp26\", \"title\": \"CS 362 on GitHub\", \"description\": \"Find all lecture code repos and your own private assignment repos here.\"}"}', 'cs362/cs362-sp26.md', NULL),
-	('cs261-f26', '2026-08-17 22:45:07.42186+00', 'cs261', 2026, 'fall', 1, NULL, NULL, NULL),
-	('cs493-sp26', '2026-06-01 21:08:26.390458+00', 'cs493', 2026, 'spring', 1, '{"{\"url\": \"https://outlook.office.com/book/CS493@OregonStateUniversity.onmicrosoft.com/?ismsaljsauthenabled\", \"title\": \"CS 493 grading demo appointments\", \"description\": \"Use this page to sign up for grading demos for all assignments.\"}","{\"url\": \"https://canvas.oregonstate.edu/courses/2066268\", \"title\": \"CS 493 on Canvas\"}","{\"url\": \"https://oregonstate.zoom.us/j/96017875949?pwd=RPj7neChAcucSbjAvp1wGdquaynQUk.1\", \"title\": \"CS 493 on Zoom\", \"description\": \"All in-person lectures will be broadcast in this Zoom meeting.\"}","{\"url\": \"https://edstem.org/us/courses/96642\", \"title\": \"CS 493 on Ed\", \"description\": \"We will use Ed for course Q & A – you should be automatically enrolled if you''re enrolled for this course.\"}","{\"url\": \"https://github.com/osu-cs493-sp26\", \"title\": \"CS 493 on GitHub\", \"description\": \"Find all lecture code repos and your own private assignment repos here.\"}"}', 'cs493/cs493-sp26.md', '{"{\"title\": \"No textbook for this course\", \"description\": \"Readings will come from a curated collection of articles and documentation from the internet.\"}"}');
+	('cs493-sp26', '2026-06-01 21:08:26.390458+00', 'cs493', 2026, 'spring', 1, '{"{\"url\": \"https://outlook.office.com/book/CS493@OregonStateUniversity.onmicrosoft.com/?ismsaljsauthenabled\", \"title\": \"CS 493 grading demo appointments\", \"description\": \"Use this page to sign up for grading demos for all assignments.\"}","{\"url\": \"https://canvas.oregonstate.edu/courses/2066268\", \"title\": \"CS 493 on Canvas\"}","{\"url\": \"https://oregonstate.zoom.us/j/96017875949?pwd=RPj7neChAcucSbjAvp1wGdquaynQUk.1\", \"title\": \"CS 493 on Zoom\", \"description\": \"All in-person lectures will be broadcast in this Zoom meeting.\"}","{\"url\": \"https://edstem.org/us/courses/96642\", \"title\": \"CS 493 on Ed\", \"description\": \"We will use Ed for course Q & A – you should be automatically enrolled if you''re enrolled for this course.\"}","{\"url\": \"https://github.com/osu-cs493-sp26\", \"title\": \"CS 493 on GitHub\", \"description\": \"Find all lecture code repos and your own private assignment repos here.\"}"}', 'cs493/cs493-sp26.md', '{"{\"title\": \"No textbook for this course\", \"description\": \"Readings will come from a curated collection of articles and documentation from the internet.\"}"}'),
+	('cs261-f26', '2026-08-17 22:45:07.42186+00', 'cs261', 2026, 'fall', 1, NULL, NULL, '{"{\"url\": \"https://mpnbresxmpbdjyfnjkif.supabase.co/storage/v1/object/public/assets/DatumMechanics.pdf\", \"title\": \"Datum Mechanics\", \"author\": \"David Hendrix\", \"description\": \"Detailed lecture notes by another CS 261 instructor\"}"}');
 
 
 --
@@ -131,14 +131,6 @@ INSERT INTO "public"."section" ("id", "created_at", "section", "day", "start", "
 -- Data for Name: section_leader; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-
-
---
--- Data for Name: textbook; Type: TABLE DATA; Schema: public; Owner: postgres
---
-
-INSERT INTO "public"."textbook" ("id", "created_at", "title", "author", "link", "description", "course_term_id") VALUES
-	(1, '2026-07-04 15:36:49.372502+00', 'No textbook for this course', NULL, NULL, 'Readings will come from a curated collection of articles and documentation from the internet.', 'cs493-sp26');
 
 
 --
@@ -265,13 +257,6 @@ SELECT pg_catalog.setval('"public"."person_id_seq"', 4, true);
 
 
 --
--- Name: textbook_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
---
-
-SELECT pg_catalog.setval('"public"."textbook_id_seq"', 1, true);
-
-
---
 -- Name: topic_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
@@ -282,6 +267,6 @@ SELECT pg_catalog.setval('"public"."topic_id_seq"', 23, true);
 -- PostgreSQL database dump complete
 --
 
--- \unrestrict M9FRPA6VkWSUYZTMHhoy6njB327pKeXmzTFgbBY5b5Rhwy1oe5bG1v88d0CWouL
+-- \unrestrict WBeF1l6wufn77IcSpcNmUsQN4xmla7Tar9WiGbx7CItsnT5GBQqmfOmcsrUTimR
 
 RESET ALL;
