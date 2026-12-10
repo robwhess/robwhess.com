@@ -143,6 +143,7 @@ export type Database = {
           links: Json[] | null
           syllabus: string | null
           term: Database["public"]["Enums"]["term"] | null
+          textbooks: Json[] | null
           year: number
         }
         Insert: {
@@ -153,6 +154,7 @@ export type Database = {
           links?: Json[] | null
           syllabus?: string | null
           term?: Database["public"]["Enums"]["term"] | null
+          textbooks?: Json[] | null
           year: number
         }
         Update: {
@@ -163,6 +165,7 @@ export type Database = {
           links?: Json[] | null
           syllabus?: string | null
           term?: Database["public"]["Enums"]["term"] | null
+          textbooks?: Json[] | null
           year?: number
         }
         Relationships: [

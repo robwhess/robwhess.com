@@ -11,7 +11,7 @@ import { createClient } from "@/lib/supabase/browser"
 import EventCard, { EventCardSkeleton } from "@/components/EventCard"
 import LinkWithDescription from "@/components/LinkWithDescription"
 
-import { Link } from "@/lib/types"
+import { type Link, type Textbook } from "@/lib/types"
 
 export default function CourseTermPage({
     params
@@ -27,8 +27,7 @@ export default function CourseTermPage({
             .select(`
                 *,
                 instructor:person(id,name,email),
-                section(*,videoConferenceLink:videoconference_link,extraInfo:extra_info,locationLink:location_link),
-                textbook(*)
+                section(*,videoConferenceLink:videoconference_link,extraInfo:extra_info,locationLink:location_link)
             `)
             .eq("id", courseTermId)
             .eq("section.type", "lecture")
@@ -85,15 +84,15 @@ export default function CourseTermPage({
                     <h4 className="mt-4 text-lg font-medium uppercase text-gray-700">Textbooks</h4>
                     <div className="mx-2">
                         {isLoading && <div className="skeleton h-4 w-48"></div>}
-                        {data?.textbook?.length ? (
+                        {data?.textbooks?.length ? (
                             <ul>
-                                {data.textbook.map(textbook => (
-                                    <li key={textbook.id} className="mb-1">
+                                {(data.textbooks as unknown as Textbook[]).map(textbook => (
+                                    <li key={textbook.title} className="mb-1">
                                         <p>
                                             <span className="font-semibold">
-                                                {textbook.link ? (
+                                                {textbook.url ? (
                                                     <a
-                                                        href={textbook.link}
+                                                        href={textbook.url}
                                                         className="link"
                                                         target="_blank" rel="noopener noreferrer"
                                                     >

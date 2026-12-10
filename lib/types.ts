@@ -15,3 +15,10 @@ export interface Link {
     title: string,
     description?: string
 }
+
+export interface Textbook {
+    title: string,
+    author?: string,
+    url?: string,
+    description?: string
+}
